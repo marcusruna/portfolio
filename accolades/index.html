@@ -3,114 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Accolades · Marcus Llajaruna</title>
   <meta name="description" content="Certifications and awards earned by Marcus Llajaruna." />
-  <title>Accolades · marcusruna</title>
+  <meta property="og:title" content="Accolades · Marcus Llajaruna" />
+  <meta property="og:image" content="https://marcusruna.com/accolades/product-school-pm-foundations.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site.css" />
   <style>
-    :root {
-      --bg: #050508;
-      --accent: #0f52ba;
-      --accent-bright: #4d8dff;
-      --accent-soft: rgba(15, 82, 186, 0.35);
-      --text: #e8eaef;
-      --muted: #8b93a7;
-      --card: #0c0d12;
-      --card-border: #1a1d28;
-    }
-
-    @font-face {
-      font-family: "Dinamica";
-      src: local("Dinamica"), local("Dinamica Regular"), url("../Dinamica-YqW6v.otf") format("opentype");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: "Space Grotesk", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-soft), transparent 55%),
-        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(15, 82, 186, 0.12), transparent 50%);
-      z-index: -1;
-    }
-
-    .wrap {
-      max-width: 62rem;
-      margin: 0 auto;
-      padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2rem) 4rem;
-    }
-
-    .back {
-      display: inline-block;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      margin-bottom: 2.5rem;
-    }
-    .back:hover { color: var(--text); }
-
-    .eyebrow {
-      margin: 0 0 0.75rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-    }
-
-    h1 {
-      margin: 0 0 0.75rem;
-      font-family: "Dinamica", "Space Grotesk", system-ui, sans-serif;
-      font-weight: 400;
-      font-size: clamp(2.25rem, 7vw, 3.5rem);
-      line-height: 1.1;
-    }
-
-    .lede { margin: 0 0 3rem; font-size: 1.1rem; color: #c9cdd8; max-width: 38rem; }
-
     /* ---------- The cabinet ---------- */
 
     .cabinet {
       position: relative;
-      padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 3vw, 2rem) 0;
-      margin-bottom: 4.5rem;
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
+      padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) 0;
+      border: 1px solid var(--rule);
+      border-radius: 14px;
       background:
-        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(77, 141, 255, 0.16), transparent 70%),
-        linear-gradient(180deg, #0b0d14 0%, #07080d 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 30px 80px rgba(0, 0, 0, 0.45);
+        radial-gradient(ellipse 60% 55% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 70%),
+        var(--surface);
       overflow: hidden;
-    }
-
-    /* Glass sheen across the case */
-    .cabinet::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.035) 45%, transparent 60%);
     }
 
     .shelf {
       list-style: none;
       margin: 0;
-      padding: 0 0 2.25rem;
+      padding: 0 0 2.5rem;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
       gap: 2.5rem 2rem;
@@ -118,23 +36,21 @@
       position: relative;
     }
 
-    /* The lit shelf board under each row */
+    /* The shelf board: one lit edge */
     .shelf::after {
       content: "";
       position: absolute;
-      left: -2rem;
-      right: -2rem;
+      left: -3rem;
+      right: -3rem;
       bottom: 0;
-      height: 14px;
-      background: linear-gradient(180deg, #1b2030 0%, #0d1018 100%);
-      border-top: 1px solid rgba(107, 158, 242, 0.35);
-      box-shadow: 0 -12px 40px rgba(77, 141, 255, 0.18);
+      height: 12px;
+      background: linear-gradient(180deg, #17191e, #0c0d10);
+      border-top: 1px solid var(--rule-strong);
+      box-shadow: 0 -14px 40px rgba(255, 255, 255, 0.035);
     }
 
     .plaque { display: flex; flex-direction: column; align-items: center; text-align: center; }
-
     .plaque a { color: inherit; text-decoration: none; display: flex; flex-direction: column; align-items: center; width: 100%; }
-    .plaque a:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 6px; border-radius: 8px; }
 
     .frame {
       --rx: 0deg;
@@ -144,337 +60,260 @@
       position: relative;
       width: 100%;
       aspect-ratio: 1308 / 924;
-      padding: 7px;
-      border-radius: 6px;
-      background: linear-gradient(145deg, #2a3042, #11141d 60%, #232838);
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.08) inset,
-        0 18px 30px rgba(0, 0, 0, 0.55),
-        0 0 0 1px rgba(0, 0, 0, 0.6);
+      padding: 6px;
+      border-radius: 5px;
+      background: linear-gradient(145deg, #2a2d36, #121318 60%, #24272f);
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.6);
       transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-
-    .frame img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 2px;
-    }
-
-    /* Glare that follows the pointer */
+    .frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
     .frame::after {
       content: "";
       position: absolute;
-      inset: 7px;
+      inset: 6px;
       border-radius: 2px;
       pointer-events: none;
       background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.28), transparent 55%);
       opacity: 0;
       transition: opacity 0.25s ease;
     }
-
-    .plaque a:hover .frame,
-    .plaque a:focus-visible .frame {
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.08) inset,
-        0 26px 50px rgba(0, 0, 0, 0.6),
-        0 0 40px rgba(77, 141, 255, 0.25),
-        0 0 0 1px rgba(77, 141, 255, 0.5);
-    }
+    .plaque a:hover .frame { box-shadow: 0 26px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--rule-strong); }
     .plaque a:hover .frame::after { opacity: 1; }
 
-    .nameplate {
-      margin-top: 1.1rem;
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
-      background: linear-gradient(180deg, #1c2130, #12151f);
-      border: 1px solid #262c3d;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
-    }
-    .nameplate strong { display: block; font-size: 0.88rem; font-weight: 600; color: #fff; line-height: 1.3; }
-    .nameplate span { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+    .nameplate { margin-top: 1.1rem; }
+    .nameplate strong { display: block; font-size: 0.95rem; font-weight: 500; line-height: 1.3; }
+    .nameplate .mono { display: block; margin-top: 0.3rem; }
 
-    /* Empty slots: room to grow */
     .plaque.empty .frame {
       background: transparent;
-      border: 1px dashed #2a3147;
+      border: 1px dashed var(--rule-strong);
       box-shadow: none;
+      transform: none;
       display: grid;
       place-items: center;
-      transform: none;
     }
-    .plaque.empty .frame span {
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #4a5370;
-    }
-    .plaque.empty .nameplate { opacity: 0.45; }
+    .plaque.empty .nameplate { opacity: 0.5; }
 
-    /* ---------- Accolade entries ---------- */
+    /* ---------- Entries ---------- */
 
-    .accolade {
+    .entry {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: clamp(1.5rem, 4vw, 3rem);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
       align-items: start;
-      padding-top: 1rem;
-      margin-bottom: 4rem;
-      scroll-margin-top: 1.5rem;
     }
-    @media (max-width: 760px) { .accolade { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .entry { grid-template-columns: 1fr; } }
 
-    .accolade figure { margin: 0; position: sticky; top: 1.5rem; }
-    @media (max-width: 760px) { .accolade figure { position: static; } }
+    .entry figure { margin: 0; position: sticky; top: 5.5rem; }
+    @media (max-width: 860px) { .entry figure { position: static; } }
 
     .cert-btn {
       display: block;
       width: 100%;
       padding: 0;
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
       overflow: hidden;
       background: none;
       cursor: zoom-in;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 50px rgba(15, 82, 186, 0.12);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease;
     }
-    .cert-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .cert-btn:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
-    .cert-btn img { display: block; width: 100%; height: auto; }
+    .cert-btn:hover { border-color: var(--rule-strong); }
+    .cert-btn img { width: 100%; }
+    .entry figcaption { display: flex; gap: 1.5rem; margin-top: 0.9rem; }
 
-    figcaption { margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
-    figcaption a { color: var(--accent-bright); text-decoration: none; }
-    figcaption a:hover { text-decoration: underline; }
+    .entry h3 { margin: 0.6rem 0 0.4rem; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: 0.95; }
+    .entry .issuer { margin: 0 0 1.5rem; color: var(--soft); }
 
-    .badge {
-      display: inline-block;
-      margin-bottom: 0.9rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #6b9ef2;
-      background: rgba(15, 82, 186, 0.15);
-      border: 1px solid rgba(77, 141, 255, 0.3);
-    }
-
-    .accolade h2 {
-      margin: 0 0 0.35rem;
-      font-family: "Dinamica", "Space Grotesk", system-ui, sans-serif;
-      font-weight: 400;
-      font-size: clamp(1.6rem, 4vw, 2.1rem);
-      line-height: 1.15;
-    }
-    .issuer { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.95rem; }
-
-    .facts {
+    .meta-row {
       display: grid;
       grid-template-columns: repeat(3, auto);
       justify-content: start;
-      gap: 0.4rem 1.75rem;
-      margin: 0 0 1.5rem;
-      padding: 0.9rem 0;
-      border-top: 1px solid var(--card-border);
-      border-bottom: 1px solid var(--card-border);
-      font-size: 0.88rem;
+      gap: 0.4rem 2rem;
+      margin: 0 0 1.75rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
-    @media (max-width: 420px) { .facts { grid-template-columns: repeat(2, auto); } }
-    .facts dt { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }
-    .facts dd { margin: 0.15rem 0 0; }
+    .meta-row dt { margin-bottom: 0.25rem; }
+    .meta-row dd { margin: 0; color: var(--soft); font-size: 0.95rem; }
+    @media (max-width: 420px) { .meta-row { grid-template-columns: repeat(2, auto); } }
 
-    .blurb p { margin: 0 0 1rem; color: #c9cdd8; }
-    .blurb strong { color: var(--text); font-weight: 600; }
+    .blurb p { margin: 0 0 1.1rem; color: var(--soft); font-size: 1.05rem; }
+    .blurb strong { color: var(--text); font-weight: 500; }
 
-    details {
-      margin-top: 0.75rem;
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      background: var(--card);
-    }
+    details { border-top: 1px solid var(--rule); }
+    details:last-of-type { border-bottom: 1px solid var(--rule); }
+    .blurb + details { margin-top: 1.75rem; }
     summary {
       cursor: pointer;
-      padding: 0.85rem 1.1rem;
+      padding: 1rem 0;
       font-weight: 500;
-      font-size: 0.95rem;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--accent-bright); font-size: 1.2rem; line-height: 1; }
+    summary::after { content: "+"; font-family: var(--mono); color: var(--muted); }
     details[open] summary::after { content: "\2212"; }
-    summary:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; border-radius: 12px; }
-
-    details ul { margin: 0; padding: 0 1.1rem 1rem 2.2rem; color: #c9cdd8; font-size: 0.92rem; }
-    details li { margin-bottom: 0.55rem; }
-    details li::marker { color: var(--accent-bright); }
-    details li strong { color: var(--text); font-weight: 600; }
+    details ul { margin: 0; padding: 0 0 1.25rem 1.1rem; color: var(--soft); font-size: 0.95rem; }
+    details li { margin-bottom: 0.6rem; }
+    details li::marker { color: var(--muted); }
+    details li strong { color: var(--text); font-weight: 500; }
 
     /* ---------- Full-size viewer ---------- */
 
-    dialog {
-      padding: 0;
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      background: #000;
-      max-width: min(92vw, 1400px);
-      width: 100%;
-    }
-    dialog::backdrop { background: rgba(3, 4, 8, 0.85); backdrop-filter: blur(4px); }
-    dialog img { display: block; width: 100%; height: auto; }
+    dialog { padding: 0; border: 1px solid var(--rule); border-radius: 10px; background: #000; max-width: min(92vw, 1400px); width: 100%; }
+    dialog::backdrop { background: rgba(3, 4, 6, 0.88); backdrop-filter: blur(4px); }
+    dialog img { width: 100%; }
     dialog form { position: absolute; top: 0.6rem; right: 0.6rem; }
-    dialog button {
-      width: 2.25rem;
-      height: 2.25rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(5, 5, 8, 0.75);
-      color: #fff;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
+    dialog button { width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(8, 8, 10, 0.75); color: #fff; font-size: 1.1rem; cursor: pointer; }
 
-    footer {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--card-border);
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    footer a { color: var(--accent-bright); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .frame, .cert-btn { transition: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { .frame { transition: none; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <a class="back" href="/">&larr; marcusruna</a>
+  <nav class="nav" aria-label="Primary">
+    <div class="container">
+      <a class="wordmark" href="/" aria-label="Marcus Llajaruna, home">marcusruna</a>
+      <ul>
+        <li><a href="/#work">Work</a></li>
+        <li class="hide-sm"><a href="/#approach">Approach</a></li>
+        <li class="hide-sm"><a href="/accolades/" aria-current="page">Accolades</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
 
-    <p class="eyebrow">Accolades</p>
-    <h1>The cabinet</h1>
-    <p class="lede">Certifications and awards I've earned along the way, and what each one changed about how I work. There's room on the shelf for more.</p>
+  <main>
+    <header class="page-head">
+      <div class="container">
+        <p class="mono">Accolades</p>
+        <h1 class="display">The cabinet</h1>
+        <p class="lede">Certifications and awards I've earned along the way, and what each one changed about how I work. There's room on the shelf for more.</p>
+      </div>
+    </header>
 
     <!--
       HOW TO ADD AN ACCOLADE
       1. Put the image (and optional PDF) in /accolades/.
       2. Shelf: copy one filled <li class="plaque"> below and replace one "empty" slot with it.
          Keep one or two empty slots so the shelf always shows room to grow.
-      3. Details: copy one <article class="accolade"> further down and give it a matching id.
-         Newest goes first on both the shelf and the list.
+      3. Details: copy one <section> with an .entry below, give it a matching id,
+         and bump the section number. Newest goes first on both the shelf and the list.
     -->
-    <section class="cabinet" aria-label="Accolades cabinet">
-      <ul class="shelf">
-        <li class="plaque">
-          <a href="#pm-foundations">
-            <div class="frame">
-              <img src="product-school-pm-foundations-thumb.jpg" alt="Product School certificate of completion: Product Management Foundations Certification, awarded to Marcus Llajaruna" width="640" height="452" />
-            </div>
-            <div class="nameplate">
-              <strong>Product Management Foundations</strong>
-              <span>Product School · 2026</span>
-            </div>
-          </a>
-        </li>
+    <div class="container">
+      <div class="cabinet reveal" aria-label="Accolades cabinet">
+        <ul class="shelf">
+          <li class="plaque">
+            <a href="#pm-foundations">
+              <div class="frame">
+                <img src="product-school-pm-foundations-thumb.jpg" alt="Product School certificate of completion: Product Management Foundations Certification, awarded to Marcus Llajaruna" width="640" height="452" />
+              </div>
+              <div class="nameplate">
+                <strong>Product Management Foundations</strong>
+                <span class="mono">Product School · 2026</span>
+              </div>
+            </a>
+          </li>
 
-        <li class="plaque empty" aria-hidden="true">
-          <div class="frame"><span>Coming soon</span></div>
-          <div class="nameplate"><strong>Next accolade</strong><span>In progress</span></div>
-        </li>
+          <li class="plaque empty" aria-hidden="true">
+            <div class="frame"><span class="mono">Coming soon</span></div>
+            <div class="nameplate"><strong>Next accolade</strong><span class="mono">In progress</span></div>
+          </li>
 
-        <li class="plaque empty" aria-hidden="true">
-          <div class="frame"><span>Coming soon</span></div>
-          <div class="nameplate"><strong>Next accolade</strong><span>In progress</span></div>
-        </li>
-      </ul>
-    </section>
-
-    <article class="accolade" id="pm-foundations">
-      <figure>
-        <button class="cert-btn" type="button" data-full="product-school-pm-foundations.jpg" aria-label="View the certificate full size">
-          <img src="product-school-pm-foundations.jpg" alt="Product School Certificate of Completion. Product Management Foundations Certification. The present document certifies that Marcus Llajaruna has successfully completed the Product Management Foundations Certification. Certificate number 198898843, issued October 30, 2026." width="1800" height="1272" loading="lazy" />
-        </button>
-        <figcaption>
-          <span>Click to enlarge</span>
-          <a href="product-school-pm-foundations.pdf" target="_blank" rel="noopener">Open the PDF</a>
-        </figcaption>
-      </figure>
-
-      <div>
-        <span class="badge">Certification</span>
-        <h2>Product Management Foundations</h2>
-        <p class="issuer">Product School</p>
-
-        <dl class="facts">
-          <div><dt>Issued</dt><dd>Oct 30, 2026</dd></div>
-          <div><dt>Format</dt><dd>3-week live course</dd></div>
-          <div><dt>Certificate</dt><dd>#198898843</dd></div>
-        </dl>
-
-        <div class="blurb">
-          <p>Six live classes with hands-on AI labs, from October 13 to 29, ending in a final project that took one initiative from problem to launch plan: my <a href="/streamline/" style="color: var(--accent-bright)">StreamLine Spotlight case study</a>.</p>
-          <p>The idea I keep coming back to: <strong>success is a measurable change in user behavior, not a ship date.</strong> Every metric gets a guardrail, every hunch becomes a testable hypothesis, and the pass bar is set before launch.</p>
-          <p>I use it every day as an Associate PM at an HR tech SaaS company. I run core workflows end to end before a redesign, cut scope so a few workflows ship complete, and build with AI design tools and coding agents. Next up: running real experiments, with the metric and pass line set before each release.</p>
-        </div>
-
-        <details>
-          <summary>What I learned, class by class</summary>
-          <ul>
-            <li><strong>Strategic product thinking:</strong> success is a measurable change in user behavior. In B2B, the user often isn't the buyer.</li>
-            <li><strong>Discovery:</strong> watch what users actually do, especially their workarounds. The biggest competitor is the status quo.</li>
-            <li><strong>Analytics &amp; metrics:</strong> pick metrics that prove value, pair each with a guardrail, and turn hunches into testable hypotheses.</li>
-            <li><strong>Roadmaps &amp; PRDs:</strong> Now / Next / Later roadmaps, MVP scoping with MoSCoW, and a simple PRD that doubles as the prompt for an AI-built prototype.</li>
-            <li><strong>Experimentation:</strong> match the test method to the risk, set the pass bar before launch, and end every test in ship, iterate, investigate or kill.</li>
-            <li><strong>Go-to-market:</strong> a launch plan with an audience, channels, owners and success metrics, started when the build starts.</li>
-          </ul>
-        </details>
-
-        <details>
-          <summary>How I put it to work</summary>
-          <ul>
-            <li><strong>Outcomes over output:</strong> I line up the roadmap behind one company-level narrative, including pitching new AI product ideas without overpromising what the systems can do today.</li>
-            <li><strong>Discovery by doing:</strong> before a major redesign, I ran all six core HR service workflows end to end and documented every stage, which surfaced bugs, safety gaps and UX issues no one had reported.</li>
-            <li><strong>Value-driven upgrades:</strong> I designed plan-based access so customers see real previews of what a higher plan delivers, and upgrade prompts never appear on a broken or stuck flow.</li>
-            <li><strong>Metrics:</strong> I'm setting up product analytics so every release is measured against real usage, tied to the user and their company.</li>
-            <li><strong>Roadmapping &amp; MVP scoping:</strong> I keep a living roadmap (Complete, In Progress, Next) and a ranked priority list, and cut scope to ship three workflows fully while the rest launch as simple versions that hand off to the service team.</li>
-            <li><strong>AI-native building:</strong> I design in an AI design tool, break the work into tickets in build waves, and have a coding agent build to match the designs one to one. I also built AI agents for bug triage and for checking the demo before it's shown.</li>
-            <li><strong>Go-to-market:</strong> I co-led a platform release with the announcement and an executive summary, and built a Day 1, 3 and 5 onboarding email series for migrating customers.</li>
-          </ul>
-        </details>
+          <li class="plaque empty" aria-hidden="true">
+            <div class="frame"><span class="mono">Coming soon</span></div>
+            <div class="nameplate"><strong>Next accolade</strong><span class="mono">In progress</span></div>
+          </li>
+        </ul>
       </div>
-    </article>
+    </div>
 
-    <footer>
-      <span>More on the way.</span>
-      <a href="/">marcusruna.com</a>
-    </footer>
-  </div>
+    <section id="pm-foundations">
+      <div class="container">
+        <div class="section-head reveal"><span class="num">01</span><h2>Certification</h2></div>
+        <article class="entry reveal">
+          <figure>
+            <button class="cert-btn" type="button" data-full="product-school-pm-foundations.jpg" aria-label="View the certificate full size">
+              <img src="product-school-pm-foundations.jpg" alt="Product School Certificate of Completion. Product Management Foundations Certification. The present document certifies that Marcus Llajaruna has successfully completed the Product Management Foundations Certification. Certificate number 198898843, issued October 30, 2026." width="1800" height="1272" loading="lazy" />
+            </button>
+            <figcaption>
+              <span class="mono">Click to enlarge</span>
+              <a class="mono inline-link" href="product-school-pm-foundations.pdf" target="_blank" rel="noopener">Open the PDF &nearr;</a>
+            </figcaption>
+          </figure>
+
+          <div>
+            <span class="mono">Product School</span>
+            <h3>Product Management Foundations</h3>
+            <p class="issuer">Certificate of completion</p>
+
+            <dl class="meta-row">
+              <div><dt class="mono">Issued</dt><dd>Oct 30, 2026</dd></div>
+              <div><dt class="mono">Format</dt><dd>3-week live course</dd></div>
+              <div><dt class="mono">Certificate</dt><dd>#198898843</dd></div>
+            </dl>
+
+            <div class="blurb">
+              <p>Six live classes with hands-on AI labs, from October 13 to 29, ending in a final project that took one initiative from problem to launch plan: my <a class="inline-link" href="/streamline/">StreamLine Spotlight case study</a>.</p>
+              <p>The idea I keep coming back to: <strong>success is a measurable change in user behavior, not a ship date.</strong> Every metric gets a guardrail, every hunch becomes a testable hypothesis, and the pass bar is set before launch.</p>
+              <p>I use it every day as an Associate PM at a B2B HR tech SaaS company. I run core workflows end to end before a redesign, cut scope so a few workflows ship complete, and build with AI design tools and coding agents. Next up: running real experiments, with the metric and pass line set before each release.</p>
+            </div>
+
+            <details>
+              <summary>What I learned, class by class</summary>
+              <ul>
+                <li><strong>Strategic product thinking:</strong> success is a measurable change in user behavior. In B2B, the user often isn't the buyer.</li>
+                <li><strong>Discovery:</strong> watch what users actually do, especially their workarounds. The biggest competitor is the status quo.</li>
+                <li><strong>Analytics &amp; metrics:</strong> pick metrics that prove value, pair each with a guardrail, and turn hunches into testable hypotheses.</li>
+                <li><strong>Roadmaps &amp; PRDs:</strong> Now / Next / Later roadmaps, MVP scoping with MoSCoW, and a simple PRD that doubles as the prompt for an AI-built prototype.</li>
+                <li><strong>Experimentation:</strong> match the test method to the risk, set the pass bar before launch, and end every test in ship, iterate, investigate or kill.</li>
+                <li><strong>Go-to-market:</strong> a launch plan with an audience, channels, owners and success metrics, started when the build starts.</li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>How I put it to work</summary>
+              <ul>
+                <li><strong>Outcomes over output:</strong> I line up the roadmap behind one company-level narrative, including pitching new AI product ideas without overpromising what the systems can do today.</li>
+                <li><strong>Discovery by doing:</strong> before a major redesign, I ran all six core HR service workflows end to end and documented every stage, which surfaced bugs, safety gaps and UX issues no one had reported.</li>
+                <li><strong>Value-driven upgrades:</strong> I designed plan-based access so customers see real previews of what a higher plan delivers, and upgrade prompts never appear on a broken or stuck flow.</li>
+                <li><strong>Metrics:</strong> I'm setting up product analytics so every release is measured against real usage, tied to the user and their company.</li>
+                <li><strong>Roadmapping &amp; MVP scoping:</strong> I keep a living roadmap (Complete, In Progress, Next) and a ranked priority list, and cut scope to ship three workflows fully while the rest launch as simple versions that hand off to the service team.</li>
+                <li><strong>AI-native building:</strong> I design in an AI design tool, break the work into tickets in build waves, and have a coding agent build to match the designs one to one. I also built AI agents for bug triage and for checking the demo before it's shown.</li>
+                <li><strong>Go-to-market:</strong> I co-led a platform release with the announcement and an executive summary, and built a Day 1, 3 and 5 onboarding email series for migrating customers.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="mono">More on the way.</span>
+      <a class="mono" href="/">marcusruna.com</a>
+    </div>
+  </footer>
 
   <dialog id="viewer" aria-label="Certificate, full size">
     <form method="dialog"><button type="submit" aria-label="Close">&times;</button></form>
     <img alt="" />
   </dialog>
 
+  <script src="/site.js"></script>
   <script>
-    // Full-size viewer for certificates
+    // Full-size certificate viewer
     const viewer = document.getElementById("viewer");
     const viewerImg = viewer.querySelector("img");
     document.querySelectorAll(".cert-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const img = btn.querySelector("img");
         viewerImg.src = btn.dataset.full;
-        viewerImg.alt = img.alt;
+        viewerImg.alt = btn.querySelector("img").alt;
         viewer.showModal();
       });
     });

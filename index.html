@@ -7,91 +7,17 @@
   <meta name="description" content="Marcus Llajaruna is an Associate Product Manager in B2B SaaS HR tech. He turns complex HR workflows into products people actually finish, and builds them AI-native." />
   <meta property="og:title" content="Marcus Llajaruna · Associate Product Manager" />
   <meta property="og:description" content="I turn complex HR workflows into products people actually finish, and I build them AI-native." />
-  <meta property="og:image" content="https://marcusruna.com/streamline/spotlight-home.jpg" />
+  <meta property="og:image" content="https://marcusruna.com/streamline/spotlight-rail.jpg" />
   <meta property="og:url" content="https://marcusruna.com/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site.css" />
   <style>
-    :root {
-      --bg: #08080a;
-      --surface: #0f1013;
-      --rule: #1e2025;
-      --text: #ededef;
-      --soft: #b4b8c2;
-      --muted: #7d828d;
-      --brand: #0f52ba;
-      --link: #5b93ff;
-      --display: "Dinamica", "Geist", system-ui, sans-serif;
-      --sans: "Geist", system-ui, -apple-system, sans-serif;
-      --mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
-      --pad: clamp(1.25rem, 4vw, 3rem);
-    }
-
-    @font-face {
-      font-family: "Dinamica";
-      src: local("Dinamica"), local("Dinamica Regular"), url("Dinamica-YqW6v.otf") format("opentype");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      font-size: 1rem;
-      line-height: 1.6;
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; }
-    img { display: block; max-width: 100%; height: auto; }
-
-    .container { max-width: 76rem; margin: 0 auto; padding: 0 var(--pad); }
-
-    .mono {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* ---------- Nav ---------- */
-
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(8, 8, 10, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
-    }
-    .nav.scrolled { border-bottom-color: var(--rule); }
-    .nav .container { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
-    .wordmark { font-family: var(--display); font-size: 1.35rem; text-decoration: none; letter-spacing: 0.02em; }
-    .nav ul { display: flex; gap: clamp(1rem, 3vw, 2rem); list-style: none; margin: 0; padding: 0; }
-    .nav ul a { text-decoration: none; font-size: 0.9rem; color: var(--soft); }
-    .nav ul a:hover { color: var(--text); }
-    @media (max-width: 560px) { .nav ul li.hide-sm { display: none; } }
-
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
-
     /* ---------- Hero ---------- */
 
-    .hero { padding: clamp(4rem, 12vh, 8rem) 0 clamp(3rem, 8vh, 5rem); }
-
+    .hero { padding: clamp(4rem, 12vh, 8rem) 0 clamp(1rem, 4vh, 2rem); }
     .hero .role { margin: 0 0 1.75rem; }
-
     .hero h1 {
       margin: 0;
       font-family: var(--display);
@@ -101,18 +27,15 @@
       letter-spacing: 0.005em;
     }
     .hero h1 span { display: block; }
-    .hero h1 .last { color: var(--brand); -webkit-text-stroke: 0; }
-
+    .hero h1 .last { color: var(--brand); }
     .hero .statement {
       margin: 2.25rem 0 0;
       max-width: 34ch;
       font-size: clamp(1.3rem, 2.6vw, 1.9rem);
       line-height: 1.35;
       letter-spacing: -0.01em;
-      color: var(--text);
     }
     .hero .statement em { font-style: normal; color: var(--soft); }
-
     .hero-foot {
       display: flex;
       flex-wrap: wrap;
@@ -121,7 +44,6 @@
       gap: 1.5rem;
       margin-top: 3rem;
     }
-
     .status { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; color: var(--soft); }
     .status::before {
       content: "";
@@ -131,71 +53,7 @@
       background: #3ddc84;
       box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.15);
     }
-
     .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1.25rem;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      text-decoration: none;
-      border: 1px solid var(--rule);
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-    .btn:hover { border-color: #3a3d45; }
-    .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-    .btn.primary:hover { background: #fff; }
-    .btn svg { width: 1rem; height: 1rem; }
-
-    /* ---------- Proof strip ---------- */
-
-    .proof {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-    }
-    .proof div { padding: 1.75rem 1.5rem 1.75rem 0; }
-    .proof div + div { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
-    .proof b {
-      display: block;
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: clamp(2.25rem, 4.5vw, 3.25rem);
-      line-height: 1;
-      margin-bottom: 0.6rem;
-    }
-    .proof span { display: block; color: var(--soft); font-size: 0.95rem; max-width: 28ch; }
-    @media (max-width: 720px) {
-      .proof { grid-template-columns: 1fr; }
-      .proof div, .proof div + div { padding: 1.4rem 0; border-left: 0; }
-      .proof div + div { border-top: 1px solid var(--rule); }
-    }
-
-    /* ---------- Sections ---------- */
-
-    section { padding: clamp(4.5rem, 10vh, 7rem) 0 0; scroll-margin-top: 4rem; }
-
-    .section-head {
-      display: grid;
-      grid-template-columns: 4rem 1fr;
-      align-items: baseline;
-      margin-bottom: 2.5rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--rule);
-    }
-    .section-head .num { font-family: var(--mono); font-size: 0.8rem; color: var(--link); }
-    .section-head h2 {
-      margin: 0;
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-      line-height: 1;
-    }
 
     /* ---------- Work ---------- */
 
@@ -207,17 +65,9 @@
       text-decoration: none;
     }
     @media (max-width: 860px) { .project { grid-template-columns: 1fr; } }
-
-    .shot {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--rule);
-      background: var(--surface);
-    }
+    .shot { border-radius: 10px; overflow: hidden; border: 1px solid var(--rule); background: var(--surface); }
     .shot img { width: 100%; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
     .project:hover .shot img { transform: scale(1.025); }
-
     .project .meta { margin: 0 0 0.9rem; }
     .project h3 {
       margin: 0 0 0.9rem;
@@ -227,24 +77,16 @@
       line-height: 1;
     }
     .project p { margin: 0 0 1.5rem; color: var(--soft); font-size: 1.05rem; }
-
     .figures { display: flex; gap: 2rem; margin: 0 0 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-    .figures b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.9rem; line-height: 1; color: var(--text); }
+    .figures b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.9rem; line-height: 1; }
     .figures span { display: block; margin-top: 0.35rem; font-size: 0.82rem; color: var(--muted); max-width: 18ch; }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.75rem; padding: 0; list-style: none; }
-    .tags li { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--soft); padding: 0.3rem 0.6rem; border: 1px solid var(--rule); border-radius: 999px; }
-
+    .project .tags { margin-bottom: 1.75rem; }
     .links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-    .arrow-link { color: var(--text); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--rule); padding-bottom: 2px; transition: border-color 0.15s ease, color 0.15s ease; }
-    .arrow-link:hover { border-color: var(--link); color: #fff; }
-    .arrow-link.subtle { color: var(--soft); }
-
     .next-up { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px dashed var(--rule); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem; }
 
     /* ---------- Approach ---------- */
 
-    .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; list-style: none; margin: 0; padding: 0; counter-reset: p; }
+    .principles { display: grid; grid-template-columns: repeat(2, 1fr); list-style: none; margin: 0; padding: 0; counter-reset: p; }
     .principles li { padding: 2rem 2rem 2rem 0; border-bottom: 1px solid var(--rule); }
     .principles li:nth-child(even) { padding-left: 2rem; padding-right: 0; border-left: 1px solid var(--rule); }
     .principles li:nth-last-child(-n + 2) { border-bottom: 0; }
@@ -268,7 +110,6 @@
 
     /* ---------- Contact ---------- */
 
-    .contact { padding-bottom: clamp(3rem, 8vh, 5rem); }
     .contact .big {
       margin: 0 0 1.5rem;
       font-family: var(--display);
@@ -277,21 +118,11 @@
       line-height: 0.9;
     }
     .contact p { margin: 0 0 2rem; color: var(--soft); font-size: 1.1rem; max-width: 40ch; }
-
     .elsewhere { display: flex; align-items: center; gap: 1.25rem; margin-top: 3.5rem; flex-wrap: wrap; }
     .icons { display: flex; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
     .icons a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; color: var(--muted); transition: color 0.15s ease, background 0.15s ease; }
     .icons a:hover { color: var(--text); background: var(--surface); }
     .icons svg { width: 1.1rem; height: 1.1rem; }
-
-    footer { border-top: 1px solid var(--rule); }
-    footer .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.5rem; padding-bottom: 2rem; }
-
-    /* ---------- Reveal on scroll ---------- */
-
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
-    .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
   </style>
 </head>
 <body>
@@ -326,13 +157,6 @@
       </div>
     </header>
 
-    <div class="container">
-      <div class="proof reveal" aria-label="Highlights">
-        <div><b>6</b><span>core HR service workflows run end to end before a redesign, surfacing issues no one had reported</span></div>
-        <div><b>3</b><span>workflows scoped to ship complete, with the rest launching as simple hand-offs to the service team</span></div>
-        <div><b>2</b><span>AI agents built to speed up the team: one triages bugs, one checks the demo before it&rsquo;s shown</span></div>
-      </div>
-    </div>
 
     <section id="work">
       <div class="container">
@@ -432,30 +256,13 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="container">
       <span class="mono">© 2026 Marcus Llajaruna</span>
-      <a class="mono" href="#top" onclick="window.scrollTo({ top: 0 }); return false;" style="text-decoration: none">Back to top &uarr;</a>
+      <a class="mono" href="#">Back to top &uarr;</a>
     </div>
   </footer>
 
-  <script>
-    // Hairline under the nav once you scroll
-    const nav = document.querySelector(".nav");
-    const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    // Quiet fade-in as sections enter the viewport
-    const items = document.querySelectorAll(".reveal");
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-      }, { threshold: 0.01 });
-      items.forEach((el) => io.observe(el));
-    } else {
-      items.forEach((el) => el.classList.add("in"));
-    }
-  </script>
+  <script src="/site.js"></script>
 </body>
 </html>

@@ -3,369 +3,313 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="StreamLine Spotlight: a product case study by Marcus Llajaruna, from problem to launch plan." />
-  <title>StreamLine Spotlight · marcusruna</title>
+  <title>StreamLine Spotlight · Marcus Llajaruna</title>
+  <meta name="description" content="StreamLine Spotlight: a product case study by Marcus Llajaruna, from research to launch plan." />
+  <meta property="og:title" content="StreamLine Spotlight · Marcus Llajaruna" />
+  <meta property="og:description" content="A streaming service was losing its most loyal viewers to choice overload. A case study from research to launch plan." />
+  <meta property="og:image" content="https://marcusruna.com/streamline/spotlight-rail.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site.css" />
   <style>
-    :root {
-      --bg: #050508;
-      --accent: #0f52ba;
-      --accent-bright: #4d8dff;
-      --accent-soft: rgba(15, 82, 186, 0.35);
-      --text: #e8eaef;
-      --muted: #8b93a7;
-      --card: #0c0d12;
-      --card-border: #1a1d28;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
 
-    @font-face {
-      font-family: "Dinamica";
-      src: local("Dinamica"), local("Dinamica Regular"), url("../Dinamica-YqW6v.otf") format("opentype");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: "Space Grotesk", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-soft), transparent 55%),
-        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(15, 82, 186, 0.12), transparent 50%);
-      z-index: -1;
-    }
-
-    .wrap {
-      max-width: 46rem;
-      margin: 0 auto;
-      padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2rem) 4rem;
-    }
-
-    .back {
-      display: inline-block;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      margin-bottom: 2.5rem;
-    }
-    .back:hover { color: var(--text); }
-
-    .eyebrow {
-      margin: 0 0 0.75rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-    }
-
-    h1 {
-      margin: 0 0 1rem;
-      font-family: "Dinamica", "Space Grotesk", system-ui, sans-serif;
-      font-weight: 400;
-      font-size: clamp(2.25rem, 7vw, 3.5rem);
-      line-height: 1.1;
-      letter-spacing: 0.01em;
-    }
-
-    .lede {
-      margin: 0 0 2rem;
-      font-size: 1.15rem;
-      color: #c9cdd8;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.15rem;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
-      background: var(--card);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
-    }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn:hover {
-      border-color: var(--accent-bright);
-      box-shadow: 0 0 0 1px var(--accent), 0 8px 32px rgba(15, 82, 186, 0.22);
-      transform: translateY(-2px);
-    }
-    .btn:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
-
-    .meta {
+    .facts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-      gap: 1rem 1.5rem;
-      padding: 1.25rem 0;
-      margin: 0 0 3rem;
-      border-top: 1px solid var(--card-border);
-      border-bottom: 1px solid var(--card-border);
-      font-size: 0.9rem;
+      grid-template-columns: repeat(3, 1fr);
+      margin: clamp(2.5rem, 6vh, 3.5rem) 0 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
-    .meta dt { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
-    .meta dd { margin: 0.2rem 0 0; }
-
-    section { margin-bottom: 3rem; }
-
-    h2 {
-      margin: 0 0 0.9rem;
-      font-family: "Dinamica", "Space Grotesk", system-ui, sans-serif;
-      font-weight: 400;
-      font-size: 1.6rem;
-    }
-    h2 .num {
-      color: var(--accent-bright);
-      font-size: 0.9rem;
-      margin-right: 0.6rem;
-      vertical-align: 0.25em;
-      font-family: "Space Grotesk", system-ui, sans-serif;
+    .facts div { padding: 1.25rem 1.5rem 1.25rem 0; }
+    .facts div + div { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+    .facts dt { margin-bottom: 0.35rem; }
+    .facts dd { margin: 0; color: var(--soft); }
+    @media (max-width: 720px) {
+      .facts { grid-template-columns: 1fr; }
+      .facts div, .facts div + div { padding: 1rem 0; border-left: 0; }
+      .facts div + div { border-top: 1px solid var(--rule); }
     }
 
-    p { margin: 0 0 1rem; color: #c9cdd8; }
-    strong { color: var(--text); font-weight: 600; }
+    .hero-shot { margin: clamp(2.5rem, 6vh, 4rem) 0 0; }
+    .hero-shot a { display: block; }
+    .hero-shot img { width: 100%; border-radius: 10px; border: 1px solid var(--rule); }
+    .hero-shot figcaption { margin-top: 1rem; }
 
-    blockquote {
-      margin: 1.5rem 0;
-      padding: 1rem 1.25rem;
-      border-left: 3px solid var(--accent);
-      background: var(--card);
-      border-radius: 0 12px 12px 0;
-      font-size: 1.05rem;
-      color: var(--text);
+    .pull {
+      margin: 2.5rem 0 2.5rem 4rem;
+      max-width: 40ch;
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
     }
-    blockquote cite { display: block; margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); font-style: normal; }
+    .pull cite { display: block; margin-top: 1rem; font-style: normal; }
+    @media (max-width: 720px) { .pull { margin-left: 0; } }
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-      gap: 0.75rem;
-      margin: 1.5rem 0;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 2.5rem 0 2.5rem 4rem;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
-    .stat {
-      padding: 1rem;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
+    .stats div { padding: 1.5rem 1.25rem 1.5rem 0; }
+    .stats div + div { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+    .stats b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; margin-bottom: 0.5rem; }
+    .stats span { display: block; font-size: 0.88rem; color: var(--muted); }
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, 1fr); margin-left: 0; }
+      .stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+      .stats div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
     }
-    .stat b {
-      display: block;
-      font-family: "Dinamica", "Space Grotesk", system-ui, sans-serif;
-      font-weight: 400;
-      font-size: 1.9rem;
-      line-height: 1.1;
-      color: #fff;
-    }
-    .stat span { font-size: 0.85rem; color: var(--muted); }
 
-    ul { padding-left: 1.2rem; margin: 0 0 1rem; color: #c9cdd8; }
-    li { margin-bottom: 0.5rem; }
-    li::marker { color: var(--accent-bright); }
-
-    .callout {
-      padding: 1.1rem 1.25rem;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      margin: 1.25rem 0;
+    .note {
+      margin: 1.75rem 0;
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--brand);
     }
-    .callout p:last-child { margin-bottom: 0; }
-    .callout .label { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-bright); margin-bottom: 0.4rem; }
+    .note .mono { display: block; margin-bottom: 0.4rem; color: var(--link); }
+    .note p { margin: 0; color: var(--text); }
 
-    figure { margin: 1.5rem 0; }
-    figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
-    }
-    figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+    .figure-wide { margin: 2rem 0 0 4rem; }
+    .figure-wide img { width: 100%; border-radius: 10px; border: 1px solid var(--rule); }
+    .figure-wide figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 720px) { .figure-wide { margin-left: 0; } }
 
-    .deck-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--card);
+    .reflection { display: grid; grid-template-columns: repeat(3, 1fr); margin-left: 4rem; border-top: 1px solid var(--rule); }
+    .reflection div { padding: 1.5rem 1.5rem 0 0; }
+    .reflection div + div { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+    .reflection .mono { display: block; margin-bottom: 0.75rem; color: var(--link); }
+    .reflection p { margin: 0; color: var(--soft); font-size: 0.95rem; }
+    @media (max-width: 860px) {
+      .reflection { grid-template-columns: 1fr; margin-left: 0; }
+      .reflection div, .reflection div + div { padding: 1.5rem 0; border-left: 0; }
+      .reflection div + div { border-top: 1px solid var(--rule); }
     }
+
+    .deck { margin-left: 4rem; }
+    .deck p { margin: 0 0 1.25rem; color: var(--soft); }
+    .deck-frame { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--surface); }
     .deck-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 720px) { .deck { margin-left: 0; } }
 
-    footer {
-      margin-top: 4rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--card-border);
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    footer a { color: var(--accent-bright); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    .next { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; padding-top: 2rem; border-top: 1px solid var(--rule); text-decoration: none; }
+    .next .display { font-size: clamp(2rem, 5vw, 3.5rem); margin-top: 0.5rem; transition: color 0.15s ease; }
+    .next:hover .display { color: var(--link); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <a class="back" href="/">&larr; marcusruna</a>
-
-    <p class="eyebrow">Product case study</p>
-    <h1>StreamLine Spotlight</h1>
-    <p class="lede">A streaming service with 15,000 titles was losing its most loyal viewers to choice overload. I took the problem from research to a launch plan: a small, editor-picked rail designed to get people from opening the app to actually watching.</p>
-
-    <div class="actions">
-      <a class="btn primary" href="/spotlight/" target="_blank" rel="noopener">Try the prototype &rarr;</a>
-      <a class="btn" href="deck.html" target="_blank" rel="noopener">View the full deck</a>
-      <a class="btn" href="https://github.com/marcusruna/product-school-prod-management" target="_blank" rel="noopener noreferrer">Project repo</a>
+  <nav class="nav" aria-label="Primary">
+    <div class="container">
+      <a class="wordmark" href="/" aria-label="Marcus Llajaruna, home">marcusruna</a>
+      <ul>
+        <li><a href="/#work" aria-current="page">Work</a></li>
+        <li class="hide-sm"><a href="/#approach">Approach</a></li>
+        <li class="hide-sm"><a href="/accolades/">Accolades</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
     </div>
+  </nav>
 
-    <dl class="meta">
-      <div><dt>Role</dt><dd>Product Manager (individual project)</dd></div>
-      <div><dt>Context</dt><dd><a href="/accolades/#pm-foundations" style="color: var(--accent-bright); text-decoration: none">Product School, Product Management Foundations certification</a></dd></div>
-      <div><dt>Scope</dt><dd>Discovery, metrics, PRD, prototype, A/B test, go-to-market</dd></div>
-    </dl>
+  <main>
+    <header class="page-head">
+      <div class="container">
+        <p class="mono">Case study · Product School final project</p>
+        <h1 class="display">StreamLine<br />Spotlight</h1>
+        <p class="lede">A streaming service with 15,000 titles was losing its most loyal viewers to choice overload. I took the problem from research to a launch plan.</p>
+        <div class="actions">
+          <a class="btn primary" href="/spotlight/" target="_blank" rel="noopener">
+            Try the prototype
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+          </a>
+          <a class="btn" href="deck.html" target="_blank" rel="noopener">View the deck</a>
+          <a class="btn" href="https://github.com/marcusruna/product-school-prod-management" target="_blank" rel="noopener noreferrer">Project repo</a>
+        </div>
 
-    <section>
-      <h2><span class="num">01</span>The problem</h2>
-      <p>StreamLine's catalog depth used to be its edge. In user interviews, it had become the reason people left. Long-tenured subscribers opened the app, scrolled, didn't trust what the algorithm showed them, and closed it without watching anything.</p>
-      <blockquote>
-        "I open the app, scroll for like twenty minutes, and close it without watching anything. There's 15,000 titles but nothing I actually want. I ended up going back to a DVD."
-        <cite>Subscriber interview</cite>
-      </blockquote>
-      <p><strong>Problem hook:</strong> Our most valuable viewers are drowning in 15,000 titles and leaving for services that tell them what's worth watching, and every one who churns takes our highest lifetime value with them.</p>
-    </section>
+        <dl class="facts">
+          <div><dt class="mono">Role</dt><dd>Product Manager, individual project</dd></div>
+          <div><dt class="mono">Context</dt><dd><a class="inline-link" href="/accolades/#pm-foundations">Product Management Foundations certification</a>, Product School</dd></div>
+          <div><dt class="mono">Scope</dt><dd>Discovery, metrics, PRD, prototype, A/B test, go-to-market</dd></div>
+        </dl>
 
-    <section>
-      <h2><span class="num">02</span>Discovery</h2>
-      <p>I synthesized interviews, support tickets and bug reports into a product health summary, then mapped the journey of one persona: <strong>the Overwhelmed Veteran</strong>, a subscriber of more than ten years who used to treat StreamLine as her default evening entertainment.</p>
-      <p>Three themes stood out. Users had stopped trusting the recommendations ("I'm not a genre, I'm a person"). Choice overload ended sessions before they started. Cross-device bugs meant that even when people found something, they often lost it.</p>
-      <p>The funnel data confirmed the pain and added a second problem I hadn't seen in interviews. Even people who pressed play rarely stayed.</p>
-      <div class="stats">
-        <div class="stat"><b>71%</b><span>of homepage visitors browse</span></div>
-        <div class="stat"><b>29%</b><span>start playing anything</span></div>
-        <div class="stat"><b>11%</b><span>reach a 30+ min session, down from 19%</span></div>
-        <div class="stat"><b>41%</b><span>of the base are "Wanderers," the lowest-LTV segment</span></div>
+        <figure class="hero-shot">
+          <a href="/spotlight/" target="_blank" rel="noopener"><img src="spotlight-rail.jpg" alt="StreamLine prototype home screen with the 'Picked by our editors' rail of ten titles, each with a one-line editor note, above Continue Watching and Trending Now rows." width="1600" height="1000" /></a>
+          <figcaption class="mono">The Spotlight rail, Wanderer view · Click to try it</figcaption>
+        </figure>
       </div>
-      <p>The data also reframed my persona. Her history matched a Power User, but her behavior now matched a Wanderer. She was a loyal viewer sliding toward churn, and that segment showed 22 points less churn when exposed to curated picks.</p>
-    </section>
+    </header>
 
     <section>
-      <h2><span class="num">03</span>Hypothesis &amp; metrics</h2>
-      <div class="callout">
-        <span class="label">Hypothesis</span>
-        <p>If we help Wanderers quickly find a title they trust enough to start and finish, they'll watch deeper sessions, rebuild the habit and churn less. We'll measure that through the share of Wanderer sessions reaching 30+ minutes.</p>
-      </div>
-      <ul>
-        <li><strong>Primary metric:</strong> share of Wanderer sessions lasting 30+ minutes. It's a leading indicator that moves before churn does.</li>
-        <li><strong>Guardrail:</strong> Power User sessions per week (4.8&times;) and churn. Spotlight must not disrupt the segment that already works.</li>
-        <li><strong>Lagging confirmation:</strong> Month 1 retention compared with the holdout.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2><span class="num">04</span>Prioritization &amp; scope</h2>
-      <p>I scored the backlog with AI, then audited and overrode it where my research disagreed. Two examples:</p>
-      <ul>
-        <li><strong>"Why you'll love this" labels:</strong> I cut the scope from AI-generated reasons to one-line notes written by curators. Users distrusted being treated as a genre, so a human voice fit the problem better, and it moved the feature from a major project to a quick win.</li>
-        <li><strong>Cut:</strong> Watch Party, Offline Download and an Advanced Filter Engine. Nobody in the research described those problems, and more filters would add to the choice overload.</li>
-      </ul>
-      <p>The "Now" feature was the <strong>Spotlight Curated Rail</strong>, with these must-haves:</p>
-      <ul>
-        <li>A fixed, hand-ordered rail with no algorithmic re-ranking. Everyone sees the editor's order.</li>
-        <li>A hard cap of 8 to 10 titles, because a 40-title rail just brings back the twenty-minute scroll.</li>
-        <li>On the first screen with no vertical scroll, and one or two taps from tile to play.</li>
-        <li>Editors set the list in a simple config, with no CMS and no app release needed.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2><span class="num">05</span>Prototype</h2>
-      <p>I built a working prototype to test the PRD, and it exposed five gaps I then wrote back into the spec. For example, a title should count as finished at the 30-minute mark, a hidden title shouldn't be backfilled past the cap, and an empty editor note should show nothing rather than invented copy.</p>
-      <figure>
-        <a href="/spotlight/" target="_blank" rel="noopener"><img src="spotlight-home.jpg" alt="StreamLine home screen with the 'Picked by our editors' rail of ten titles, each with a one-line editor note, above Continue Watching and Trending Now rows." loading="lazy" width="1600" height="900" /></a>
-        <figcaption>The Wanderer home screen. Use the Wanderer / Power User switch in the <a href="/spotlight/" target="_blank" rel="noopener" style="color: var(--accent-bright)">live prototype</a> to compare where the rail sits for each segment.</figcaption>
-      </figure>
-    </section>
-
-    <section>
-      <h2><span class="num">06</span>Experiment design</h2>
-      <ul>
-        <li><strong>Test:</strong> 50/50 A/B test randomized at the user level within Wanderers and Power Users, run for 14 days and covering two weekly cycles.</li>
-        <li><strong>Minimum detectable effect:</strong> +2 points (11% &rarr; 13%), about 4,150 sessions per arm at p &lt; 0.05 and 80% power.</li>
-        <li><strong>Ship</strong> if the lift is at least 2 points and Power User sessions per week stay at or above 4.6&times;. <strong>Iterate</strong> if the result is positive but below 2 points. <strong>Kill</strong> if it's flat or negative.</li>
-      </ul>
-      <div class="callout">
-        <span class="label">What changed</span>
-        <p>Setting the baseline exposed a flaw in my own metric. "Sessions after engaging with Spotlight" can't be measured in the holdout and is biased toward users who chose to click. I switched the primary metric to all Wanderer sessions, treatment against holdout, and kept Spotlight engagement as a diagnostic.</p>
+      <div class="container">
+        <div class="section-head reveal"><span class="num">01</span><h2>The problem</h2></div>
+        <div class="prose reveal">
+          <p>StreamLine's catalog depth used to be its edge. In user interviews, it had become the reason people left. Long-tenured subscribers opened the app, scrolled, didn't trust what the algorithm showed them, and closed it without watching anything.</p>
+        </div>
+        <blockquote class="pull reveal">
+          "I open the app, scroll for like twenty minutes, and close it without watching anything. There's 15,000 titles but nothing I actually want. I ended up going back to a DVD."
+          <cite class="mono">Subscriber interview</cite>
+        </blockquote>
+        <div class="prose reveal">
+          <div class="note">
+            <span class="mono">Problem hook</span>
+            <p>Our most valuable viewers are drowning in 15,000 titles and leaving for services that tell them what's worth watching, and every one who churns takes our highest lifetime value with them.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section>
-      <h2><span class="num">07</span>Go-to-market</h2>
-      <p>This is a <strong>targeted (M-tier) launch</strong> aimed only at Wanderer-pattern accounts. A bigger launch would contaminate the holdout and draw Power Users' attention to a change designed to be low-key for them.</p>
-      <ul>
-        <li><strong>Email:</strong> one 6 pm send to lapsed Wanderers in the treatment group ("Our editors picked 10 titles for tonight"), deep-linked to play in two taps.</li>
-        <li><strong>Push:</strong> once a week on the day the rail refreshes. It's capped so lapsed users don't turn notifications off for good.</li>
-        <li><strong>Paid:</strong> a small, capped audience built from hashed emails. Earned media is held back on purpose until the metric moves.</li>
-      </ul>
-      <p><strong>Signal to watch:</strong> lots of rail views but few plays would mean the editors' picks don't match what Wanderers watch. The fix there is the selection, not the placement. <strong>Likely call:</strong> iterate, because a positive lift that falls short of the stretch goal is the realistic first result for a segment that watches 61% Trending content.</p>
-    </section>
-
-    <section>
-      <h2><span class="num">08</span>Reflection</h2>
-      <div class="callout">
-        <span class="label">Hardest part</span>
-        <p>The hardest part was learning to read data deeply enough to build a plan on it. Before this course, I saw data in two or three dimensions: a number, a trend, maybe a comparison. Now I see how many more layers it has, like which segment a metric comes from, what it&rsquo;s correlated with versus what it causes, and how one figure can change the whole plan. For example, I first read Spotlight&rsquo;s 22-point churn gap as proof the feature worked, before realizing it only showed correlation and needed a holdout test to confirm.</p>
-      </div>
-      <div class="callout">
-        <span class="label">Aha moment</span>
-        <p>My aha moment came when I understood that product decisions mean balancing customer needs against business needs, and prioritizing between them. That changed how I see roadmapping. It&rsquo;s not a list of features but a sequence of choices about what matters most right now and what comes next. With Spotlight, that meant solving the Wanderers&rsquo; choice overload while also targeting the long-tenured subscribers the business was at risk of losing.</p>
-      </div>
-      <div class="callout">
-        <span class="label">Key learnings</span>
-        <p>My key learnings are the value of A/B testing and of writing a clear hypothesis before building anything. Together they pushed me to think strategically about roadmapping: delivering solutions customers need while proving value to stakeholders. For Spotlight, writing the hypothesis first forced me to define success (more 30+ minute sessions for Wanderers) before deciding what to build or how to launch it.</p>
+      <div class="container">
+        <div class="section-head reveal"><span class="num">02</span><h2>Discovery</h2></div>
+        <div class="prose reveal">
+          <p>I synthesized interviews, support tickets and bug reports into a product health summary, then mapped the journey of one persona: <strong>the Overwhelmed Veteran</strong>, a subscriber of more than ten years who used to treat StreamLine as her default evening entertainment.</p>
+          <p>Three themes stood out. Users had stopped trusting the recommendations ("I'm not a genre, I'm a person"). Choice overload ended sessions before they started. Cross-device bugs meant that even when people found something, they often lost it.</p>
+          <p>The funnel data confirmed the pain and added a second problem I hadn't seen in interviews. Even people who pressed play rarely stayed.</p>
+        </div>
+        <div class="stats reveal">
+          <div><b>71%</b><span>of homepage visitors browse</span></div>
+          <div><b>29%</b><span>start playing anything</span></div>
+          <div><b>11%</b><span>reach a 30+ min session, down from 19%</span></div>
+          <div><b>41%</b><span>of subscribers are "Wanderers," the lowest-LTV segment</span></div>
+        </div>
+        <div class="prose reveal">
+          <p>The data also reframed my persona. Her history matched a Power User, but her behavior now matched a Wanderer. She was a loyal viewer sliding toward churn, and that segment showed 22 points less churn when exposed to curated picks.</p>
+        </div>
       </div>
     </section>
 
     <section>
-      <h2><span class="num">09</span>The deck</h2>
-      <p>The final presentation I submitted for certification. Click into it and use the arrow keys, or <a href="deck.html" target="_blank" rel="noopener" style="color: var(--accent-bright)">open it full screen</a>.</p>
-      <div class="deck-frame">
-        <iframe src="deck.html" title="StreamLine Spotlight final presentation" loading="lazy"></iframe>
+      <div class="container">
+        <div class="section-head reveal"><span class="num">03</span><h2>Hypothesis &amp; metrics</h2></div>
+        <div class="prose reveal">
+          <div class="note">
+            <span class="mono">Hypothesis</span>
+            <p>If we help Wanderers quickly find a title they trust enough to start and finish, they'll watch deeper sessions, rebuild the habit and churn less. We'll measure that through the share of Wanderer sessions reaching 30+ minutes.</p>
+          </div>
+          <ul>
+            <li><strong>Primary metric:</strong> share of Wanderer sessions lasting 30+ minutes. It's a leading indicator that moves before churn does.</li>
+            <li><strong>Guardrail:</strong> Power User sessions per week (4.8&times;) and churn. Spotlight must not disrupt the segment that already works.</li>
+            <li><strong>Lagging confirmation:</strong> Month 1 retention compared with the holdout.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <footer>
-      <span>Course project. StreamLine, its data and the research are from Product School's case brief.</span>
-      <a href="/">marcusruna.com</a>
-    </footer>
-  </div>
+    <section>
+      <div class="container">
+        <div class="section-head reveal"><span class="num">04</span><h2>Prioritization &amp; scope</h2></div>
+        <div class="prose reveal">
+          <p>I scored the backlog with AI, then audited and overrode it where my research disagreed. Two examples:</p>
+          <ul>
+            <li><strong>"Why you'll love this" labels:</strong> I cut the scope from AI-generated reasons to one-line notes written by curators. Users distrusted being treated as a genre, so a human voice fit the problem better, and it moved the feature from a major project to a quick win.</li>
+            <li><strong>Cut:</strong> Watch Party, Offline Download and an Advanced Filter Engine. Nobody in the research described those problems, and more filters would add to the choice overload.</li>
+          </ul>
+          <p>The "Now" feature was the <strong>Spotlight Curated Rail</strong>, with these must-haves:</p>
+          <ul>
+            <li>A fixed, hand-ordered rail with no algorithmic re-ranking. Everyone sees the editor's order.</li>
+            <li>A hard cap of 8 to 10 titles, because a 40-title rail just brings back the twenty-minute scroll.</li>
+            <li>On the first screen with no vertical scroll, and one or two taps from tile to play.</li>
+            <li>Editors set the list in a simple config, with no CMS and no app release needed.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal"><span class="num">05</span><h2>Prototype</h2></div>
+        <div class="prose reveal">
+          <p>I built a working prototype to test the PRD, and it exposed five gaps I then wrote back into the spec. For example, a title should count as finished at the 30-minute mark, a hidden title shouldn't be backfilled past the cap, and an empty editor note should show nothing rather than invented copy.</p>
+          <p><a class="arrow-link" href="/spotlight/" target="_blank" rel="noopener">Try the prototype &nearr;</a> <span style="color: var(--muted)">&nbsp;Use the Wanderer / Power User switch to compare where the rail sits for each segment.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal"><span class="num">06</span><h2>Experiment design</h2></div>
+        <div class="prose reveal">
+          <ul>
+            <li><strong>Test:</strong> 50/50 A/B test randomized at the user level within Wanderers and Power Users, run for 14 days and covering two weekly cycles.</li>
+            <li><strong>Minimum detectable effect:</strong> +2 points (11% &rarr; 13%), about 4,150 sessions per arm at p &lt; 0.05 and 80% power.</li>
+            <li><strong>Ship</strong> if the lift is at least 2 points and Power User sessions per week stay at or above 4.6&times;. <strong>Iterate</strong> if the result is positive but below 2 points. <strong>Kill</strong> if it's flat or negative.</li>
+          </ul>
+          <div class="note">
+            <span class="mono">What changed</span>
+            <p>Setting the baseline exposed a flaw in my own metric. "Sessions after engaging with Spotlight" can't be measured in the holdout and is biased toward users who chose to click. I switched the primary metric to all Wanderer sessions, treatment against holdout, and kept Spotlight engagement as a diagnostic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal"><span class="num">07</span><h2>Go-to-market</h2></div>
+        <div class="prose reveal">
+          <p>This is a <strong>targeted (M-tier) launch</strong> aimed only at Wanderer-pattern accounts. A bigger launch would contaminate the holdout and draw Power Users' attention to a change designed to be low-key for them.</p>
+          <ul>
+            <li><strong>Email:</strong> one 6 pm send to lapsed Wanderers in the treatment group ("Our editors picked 10 titles for tonight"), deep-linked to play in two taps.</li>
+            <li><strong>Push:</strong> once a week on the day the rail refreshes. It's capped so lapsed users don't turn notifications off for good.</li>
+            <li><strong>Paid:</strong> a small, capped audience built from hashed emails. Earned media is held back on purpose until the metric moves.</li>
+          </ul>
+          <p><strong>Signal to watch:</strong> lots of rail views but few plays would mean the editors' picks don't match what Wanderers watch. The fix there is the selection, not the placement. <strong>Likely call:</strong> iterate, because a positive lift that falls short of the stretch goal is the realistic first result for a segment that watches 61% Trending content.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal"><span class="num">08</span><h2>Reflection</h2></div>
+        <div class="reflection reveal">
+          <div>
+            <span class="mono">Hardest part</span>
+            <p>The hardest part was learning to read data deeply enough to build a plan on it. Before this course, I saw data in two or three dimensions: a number, a trend, maybe a comparison. Now I see how many more layers it has, like which segment a metric comes from, what it&rsquo;s correlated with versus what it causes, and how one figure can change the whole plan. For example, I first read Spotlight&rsquo;s 22-point churn gap as proof the feature worked, before realizing it only showed correlation and needed a holdout test to confirm.</p>
+          </div>
+          <div>
+            <span class="mono">Aha moment</span>
+            <p>My aha moment came when I understood that product decisions mean balancing customer needs against business needs, and prioritizing between them. That changed how I see roadmapping. It&rsquo;s not a list of features but a sequence of choices about what matters most right now and what comes next. With Spotlight, that meant solving the Wanderers&rsquo; choice overload while also targeting the long-tenured subscribers the business was at risk of losing.</p>
+          </div>
+          <div>
+            <span class="mono">Key learnings</span>
+            <p>My key learnings are the value of A/B testing and of writing a clear hypothesis before building anything. Together they pushed me to think strategically about roadmapping: delivering solutions customers need while proving value to stakeholders. For Spotlight, writing the hypothesis first forced me to define success (more 30+ minute sessions for Wanderers) before deciding what to build or how to launch it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal"><span class="num">09</span><h2>The deck</h2></div>
+        <div class="deck reveal">
+          <p>The final presentation I submitted for certification. Click into it and use the arrow keys, or <a class="inline-link" href="deck.html" target="_blank" rel="noopener">open it full screen</a>.</p>
+          <div class="deck-frame">
+            <iframe src="deck.html" title="StreamLine Spotlight final presentation" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <a class="next reveal" href="/accolades/">
+          <div>
+            <span class="mono">Next</span>
+            <p class="display">The cabinet &rarr;</p>
+          </div>
+          <span class="mono">Certifications &amp; awards</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="mono">Course project. StreamLine, its data and the research are from Product School's case brief.</span>
+      <a class="mono" href="/">marcusruna.com</a>
+    </div>
+  </footer>
+
+  <script src="/site.js"></script>
 </body>
 </html>
