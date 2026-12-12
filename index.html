@@ -220,8 +220,48 @@
     .work-card span { display: block; }
     .work-kicker { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6b9ef2; }
     .work-title { margin: 0.25rem 0 0.4rem; font-size: 1.35rem; font-weight: 500; color: #fff; }
-    .work-desc { font-size: 0.92rem; color: var(--muted); }
+    .work-desc { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 0.92rem; color: var(--muted); }
     .work-cta { margin-top: 0.85rem; font-size: 0.9rem; font-weight: 500; color: #6b9ef2; }
+
+    .accolade-card {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      margin-bottom: 2.25rem;
+      padding: 1rem 1.2rem 1rem 1rem;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .accolade-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 8px 32px rgba(15, 82, 186, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .accolade-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .accolade-card img {
+      flex-shrink: 0;
+      width: 6.5rem;
+      height: auto;
+      padding: 4px;
+      border-radius: 5px;
+      background: linear-gradient(145deg, #2a3042, #11141d 60%, #232838);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    .accolade-text span { display: block; }
+    .accolade-title { margin: 0.2rem 0 0.1rem; font-size: 1.05rem; font-weight: 500; color: #fff; }
+    .accolade-card .work-cta { margin-top: 0.35rem; }
 
     footer {
       margin-top: 2.5rem;
@@ -250,6 +290,16 @@
       <span class="work-title">StreamLine Spotlight</span>
       <span class="work-desc">Turning a 15,000-title catalog into a reason to stay: research, metrics, PRD, live prototype and launch plan.</span>
       <span class="work-cta">View case study &rarr;</span>
+    </a>
+
+    <p class="section-label">Accolades</p>
+    <a class="accolade-card" href="/accolades/">
+      <img src="/accolades/product-school-pm-foundations-thumb.jpg" alt="" width="640" height="452" />
+      <span class="accolade-text">
+        <span class="work-kicker">Certification · Product School</span>
+        <span class="accolade-title">Product Management Foundations</span>
+        <span class="work-cta">Open the cabinet &rarr;</span>
+      </span>
     </a>
 
     <p class="section-label">Connect</p>
